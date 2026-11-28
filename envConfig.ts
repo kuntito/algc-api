@@ -14,6 +14,8 @@ dotenv.config();
 const requiredVariables = [
     "NEON_CONN_STR",
     "ALGC_API_KEY",
+    "LATEST_APK_VERSION_CODE",
+    "APK_DOWNLOAD_URL",
 ] as const;
 
 for (const key of requiredVariables) {

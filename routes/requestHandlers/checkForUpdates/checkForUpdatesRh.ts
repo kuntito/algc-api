@@ -1,18 +1,7 @@
 import { RequestHandler, Request, Response } from "express";
+import { CheckForUpdatesResponse } from "./checkForUpdates.helpers";
+import { envConfig } from "../../../envConfig";
 
-// TODO remove `hasContentUpdate`.
-//  hymn changes now go through a separate refresh,
-//  where the app refetches all hymns and replaces its cache.
-type CheckForUpdatesResponse = {
-    success: true;
-    hasContentUpdate: boolean;
-    hasApkUpdate: {
-        url: string;
-    } | null;
-} | {
-    success: false;
-    debug: object;
-}
 
 const checkForUpdatesRh: RequestHandler = async (
     req: Request,
@@ -22,8 +11,8 @@ const checkForUpdatesRh: RequestHandler = async (
         .status(200)
         .json({
             success: true,
-            hasContentUpdate: false,
-            hasApkUpdate: null,
+            latestVersionCode: Number(envConfig.LATEST_APK_VERSION_CODE),
+            downloadUrl: envConfig.APK_DOWNLOAD_URL,
         })
 }
 
